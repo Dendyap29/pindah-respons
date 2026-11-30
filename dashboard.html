@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pindah Respons</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame brand"><span class="brand-mark" aria-hidden="true">↗</span> Pindah Respons</div>
+  </header>
+  <main class="frame">
+    <header class="page-heading">
+      <h1>Excel ke Google Forms</h1>
+      <p>Pulihkan respons dari backup Excel, dengan pengecekan sebelum pengiriman.</p>
+    </header>
+    <section class="destination" aria-labelledby="destination-label">
+      <div><h2 id="destination-label">Formulir tujuan</h2><p id="form-title">Membaca tab Google Form…</p></div>
+      <a id="form-link" class="form-link" hidden target="_blank" rel="noopener noreferrer">Lihat formulir ↗</a>
+    </section>
+    <div id="app" class="workspace" hidden>
+      <section class="card" aria-labelledby="data-title">
+        <header class="card-heading"><h2 id="data-title">Sumber data</h2><p>Pakai baris pertama sebagai judul kolom.</p></header>
+        <div class="source-fields">
+          <label class="file-label"><span>File Excel <small>.xlsx</small></span><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+          <label><span>Lembar Excel</span><select id="sheet" disabled><option>Pilih file terlebih dahulu</option></select></label>
+        </div>
+        <p id="file-error" class="error" role="status" hidden></p>
+      </section>
+      <section class="card" id="mapping-card" aria-labelledby="mapping-title" hidden>
+        <header class="card-heading"><h2 id="mapping-title">Pemetaan pertanyaan</h2><p>Cocokkan setiap pertanyaan dengan kolom Excel yang berisi jawabannya.</p></header>
+        <div id="mapping" class="mapping"></div>
+      </section>
+      <section class="card" id="preview-card" aria-labelledby="preview-title" hidden>
+        <header class="card-heading"><h2 id="preview-title">Pratinjau respons</h2><p id="preview-summary"></p></header>
+        <div id="preview" class="table-frame"></div>
+        <details id="problems" class="problem-card" hidden><summary id="problem-summary"></summary><ul id="problem-list"></ul></details>
+      </section>
+      <section class="card" id="send-card" aria-labelledby="send-title" hidden>
+        <header class="card-heading"><h2 id="send-title">Pengiriman</h2><p>Google Forms mencatat waktu saat setiap respons dikirim.</p></header>
+        <label class="confirmation-label"><span>Pesan konfirmasi khusus <small>opsional</small></span>
+          <input id="confirmation" type="text" placeholder="Contoh: Terima kasih atas partisipasi Anda" maxlength="300" aria-describedby="confirmation-help">
+        </label>
+        <p id="confirmation-help" class="help">Isi bila formulir menampilkan pesan yang kamu atur sendiri setelah respons diterima.</p>
+        <div class="progress-heading"><span id="progress-text">0 respons dikonfirmasi</span><span id="progress-count"></span></div>
+        <progress id="progress" value="0" max="1" aria-label="Respons yang sudah dikonfirmasi"></progress>
+        <div id="send-status" class="status" role="status" aria-live="polite"></div>
+        <div class="actions"><button type="button" id="start" class="primary" disabled>Kirim respons</button><button type="button" id="pause" hidden>Jeda setelah respons ini</button></div>
+        <div id="uncertain" class="uncertain" hidden>
+          <p id="uncertain-detail"></p>
+          <div class="actions"><button type="button" id="mark-accepted">Tandai sudah diterima</button><button type="button" id="mark-absent">Tandai belum diterima</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

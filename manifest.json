@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Pindah Respons",
+  "description": "Pulihkan respons Excel ke Google Forms dengan pratinjau dan catatan pengiriman.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "115",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Pindah Respons" }
+}
